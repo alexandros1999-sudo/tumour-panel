@@ -1,0 +1,6 @@
+withheld,n,common_prediction,assigned_to_common,median_max_probability,over_90
+BRCA,192,LUAD,189,0.58871633,0
+COAD,50,BRCA,35,0.49933788,0
+KIRC,93,BRCA,76,0.51187371,0
+LUAD,90,BRCA,85,0.88214377,40
+PRAD,87,BRCA,87,0.9217378,59

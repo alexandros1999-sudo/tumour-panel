@@ -1,0 +1,6 @@
+tumour,training,calibration,test
+BRCA,192,48,60
+COAD,50,12,16
+KIRC,93,23,30
+LUAD,90,23,28
+PRAD,87,22,27

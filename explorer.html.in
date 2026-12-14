@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the right label is missing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#15314b;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:5vh 4vw}small{letter-spacing:1.5px;font-weight:700;color:#096c66}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:18px 0}p{max-width:72ch;color:#485c70}
+section{padding:24px;background:white;border:1px solid #d9e2e6;border-radius:12px;margin:22px 0}
+.controls,.column{display:grid;grid-template-columns:1fr 1fr;gap:28px}label,h2{font-size:16px;font-weight:650}
+select,input{display:block;width:100%;margin-top:12px;accent-color:#00796b}
+select{font:inherit;border:1px solid #acbcc8;border-radius:6px;padding:9px;color:#15314b;background:white}
+output{float:right;font-weight:bold}strong{display:block;font-size:36px;line-height:1.25;margin:12px 0;font-variant-numeric:tabular-nums}
+.track{height:13px;background:#edf1f3;border-radius:3px;margin:15px 0}.track div{height:100%;border-radius:3px;background:#00796b}
+#bad{background:#b94a2b}.warning{color:#ad4223}.note{font-size:14px}button{border:1px solid #9bb0bd;color:inherit;background:white;padding:7px 15px;border-radius:6px;cursor:pointer}
+@media(max-width:620px){.controls,.column{grid-template-columns:1fr;gap:16px}section{padding:18px}}
+</style></head><body><main>
+<small>DEVELOPMENT COHORT &nbsp; / &nbsp; MODEL STRESS TEST</small>
+<h1>When the right label is missing</h1>
+<p>Remove one tumour type from training. Set the minimum model score for accepting a prediction. How many unfamiliar samples still get through?</p>
+<section><div class="controls"><label>Withheld tumour type
+<select id="type"><option value="BRCA">Breast · BRCA</option><option value="COAD">Colon · COAD</option><option value="KIRC">Kidney · KIRC</option><option value="LUAD">Lung · LUAD</option><option value="PRAD" selected>Prostate · PRAD</option></select></label>
+<label>Minimum score <output id="value" for="cut">90%</output>
+<input id="cut" type="range" min="50" max="100" step="1" value="90"></label></div>
+<div class="column" aria-live="polite"><div><h2>Familiar samples accepted</h2><strong id="known"></strong>
+<div class="track"><div id="good"></div></div><p id="kdetail"></p></div>
+<div><h2>Unfamiliar samples accepted in error</h2><strong class="warning" id="unknown"></strong>
+<div class="track"><div id="bad"></div></div><p id="udetail"></p></div></div>
+<button id="reset">Reset example</button></section>
+<h2>Why these numbers differ from the full development run</h2>
+<p class="note">This experiment reserves 25% of the four familiar classes to measure acceptance on known types. It trains a fresh 50-feature model on the other 75%. Every accepted sample from the missing class is necessarily mislabelled. Scores are model outputs, not verified probabilities of correctness.</p>
+<p class="note">Source · UCI RNA-seq dataset 401. This page reads aggregate counts only. The final 161 test samples play no part in this simulation.</p>
+</main><script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const pct=(a,b)=>(100*a/b).toFixed(1)+'%';
+function update(){
+ const t=el('cut').value;
+ const [n,keep,correct,m,wrong]=data[el('type').value][t-50];
+ el('value').textContent=t+'%';
+ el('known').textContent=el('good').style.width=pct(keep,n);
+ el('unknown').textContent=el('bad').style.width=pct(wrong,m);
+ el('kdetail').textContent=keep+' of '+n+' accepted. '+correct+' were classified correctly.';
+ el('udetail').textContent=wrong+' of '+m+' accepted. '+(m-wrong)+' were rejected.';
+}
+el('cut').oninput=update;el('type').onchange=update;
+el('reset').onclick=()=>{el('cut').value=90;el('type').value='PRAD';update()};update();
+</script></body></html>

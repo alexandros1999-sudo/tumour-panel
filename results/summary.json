@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "archive_sha256": "06bbb28393ed85b4365f461f20ad75996f2579af4a047945c038ec27386e3bfb",
+  "samples": 801,
+  "input_features": 20531,
+  "k": 25,
+  "C": 1.0,
+  "mean_jaccard": 0.44760600402563694,
+  "outer_mean": 0.9956725146198832,
+  "stable_count": 16,
+  "calibration_threshold": 0.017445430822636943,
+  "coverage": 0.8819875776397516,
+  "empty": 19,
+  "single": 142,
+  "multiple": 0,
+  "test_log_loss": 0.02205531987503747
+}
